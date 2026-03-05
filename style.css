@@ -1,0 +1,412 @@
+body{
+margin:0;
+font-family:'Courier Prime',monospace;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+position:relative;
+
+background:linear-gradient(-45deg,#020111,#3a0066,#001f4d,#330033);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+
+color:#58a6ff;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* BACKGROUND LIGHT EFFECT */
+
+.video-bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:0;
+background:radial-gradient(circle at center,#111827 0%,#000 100%);
+overflow:hidden;
+}
+
+.light{
+position:absolute;
+width:200px;
+height:200px;
+border-radius:50%;
+filter:blur(60px);
+animation:moveLights 18s infinite alternate;
+}
+
+.light:nth-child(1){
+top:10%;
+left:10%;
+background:rgba(255,0,127,0.15);
+}
+
+.light:nth-child(2){
+top:60%;
+left:80%;
+background:rgba(0,255,204,0.15);
+animation-duration:22s;
+}
+
+.light:nth-child(3){
+top:40%;
+left:40%;
+background:rgba(88,166,255,0.15);
+animation-duration:25s;
+}
+
+.light:nth-child(4){
+bottom:10%;
+left:20%;
+background:rgba(255,204,0,0.15);
+}
+
+@keyframes moveLights{
+from{transform:translate(0,0) scale(1);}
+to{transform:translate(120px,120px) scale(1.5);}
+}
+
+/* MAIN CONTAINER */
+
+.container{
+text-align:center;
+z-index:10;
+position:relative;
+background:rgba(13,17,23,0.65);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(6px);
+box-shadow:0 0 30px rgba(0,0,0,0.7);
+}
+
+/* BUTTON */
+
+#wish-btn{
+padding:15px 35px;
+font-size:1.2rem;
+background:linear-gradient(45deg,#ff007f,#ff4da6);
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,127,0.7);
+transition:0.3s;
+}
+
+#wish-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px rgba(255,0,127,1);
+}
+
+/* BIRTHDAY TITLE */
+
+#name-tag{
+font-family:'Pacifico',cursive;
+font-size:45px;
+margin-top:15px;
+color:#6ec6ff;
+
+text-shadow:
+0 0 10px #00c3ff,
+0 0 20px #00c3ff,
+0 0 40px #00c3ff,
+0 0 80px #00c3ff;
+
+letter-spacing:3px;
+
+animation:glow 2s infinite alternate, floatText 3s ease-in-out infinite;
+}
+
+@keyframes glow{
+from{opacity:0.8;}
+to{opacity:1;}
+}
+
+@keyframes floatText{
+0%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+100%{transform:translateY(0);}
+}
+
+/* IMAGE SLIDER */
+
+.slider{
+width:280px;
+height:350px;
+margin:20px auto;
+border:4px solid #ff007f;
+border-radius:15px;
+position:relative;
+overflow:hidden;
+box-shadow:0 0 25px rgba(255,0,127,0.6);
+}
+
+.slider img{
+width:100%;
+height:100%;
+object-fit:cover;
+position:absolute;
+left:0;
+opacity:0;
+transition:opacity 1.5s ease-in-out;
+}
+
+.slider img.active{
+opacity:1;
+}
+
+/* CAKE */
+
+/* Cake Box */
+
+.cake-box{
+position:relative;
+margin-top:25px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+
+/* Cake Image */
+
+.cake-img{
+width:200px;
+animation:cakeFloat 3s infinite alternate;
+filter:drop-shadow(0 15px 20px rgba(0,0,0,0.5));
+}
+
+
+/* Floating animation */
+
+@keyframes cakeFloat{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-10px);
+}
+}
+
+
+/* Candle */
+
+/* .candle{
+position:absolute;
+top:8px;           
+left:50%;
+transform:translateX(-50%);
+width:6px;
+height:35px;
+background:#ffd966;
+border-radius:3px;
+box-shadow:0 0 5px rgba(255,255,255,0.5);
+} */
+
+
+/* Flame */
+
+/* #flame{
+position:absolute;
+
+top:-18px;          
+left:50%;
+transform:translateX(-50%);
+
+width:14px;
+height:22px;
+
+background:radial-gradient(circle,#ffd000 0%,#ff7a00 70%);
+border-radius:50% 50% 50% 50%;
+
+box-shadow:
+0 0 10px #ffb300,
+0 0 20px #ff7a00,
+0 0 35px #ff3300;
+
+animation:flicker 0.35s infinite alternate;
+} */
+
+
+/* Flame flicker animation */
+
+/* @keyframes flicker{
+
+0%{
+transform:translateX(-50%) scale(1);
+opacity:0.9;
+}
+
+100%{
+transform:translateX(-50%) scale(1.2);
+opacity:1;
+} 
+
+} */
+/* BALLOONS */
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:45px;
+height:60px;
+border-radius:50%;
+opacity:0.8;
+animation:floatUp linear forwards;
+z-index:1;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(0) rotate(0deg);
+}
+to{
+transform:translateY(-120vh) rotate(20deg);
+}
+}
+
+/* SPARKLES */
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+animation:sparkleAnim 2s linear forwards;
+}
+
+@keyframes sparkleAnim{
+0%{
+opacity:0;
+transform:scale(0);
+}
+50%{
+opacity:1;
+transform:scale(1.2);
+}
+100%{
+opacity:0;
+transform:scale(0);
+}
+}
+
+/* CONFETTI CANVAS */
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:5;
+}
+
+/* STARS */
+
+.stars{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:transparent;
+z-index:0;
+}
+
+.stars::after{
+content:"";
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+box-shadow:
+20px 30px white,
+50px 80px white,
+120px 40px white,
+200px 150px white,
+300px 60px white,
+400px 120px white,
+500px 200px white,
+600px 90px white,
+700px 140px white;
+
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+/* GLOW CIRCLES */
+
+.glow-circle{
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.25;
+animation:floatGlow 18s infinite alternate;
+}
+
+.glow-circle:nth-child(1){
+background:#ff007f;
+top:10%;
+left:15%;
+}
+
+.glow-circle:nth-child(2){
+background:#00f0ff;
+top:60%;
+left:70%;
+animation-duration:22s;
+}
+
+.glow-circle:nth-child(3){
+background:#7ee787;
+bottom:10%;
+left:40%;
+animation-duration:20s;
+}
+
+@keyframes floatGlow{
+from{
+transform:translate(0,0) scale(1);
+}
+to{
+transform:translate(150px,100px) scale(1.4);
+}
+}
+
+
+
+/* PARTICLES */
+
+.particles::before,
+.particles::after{
+content:"";
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:particleMove 10s linear infinite;
+opacity:0.6;
+}
+
+@keyframes particleMove{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
